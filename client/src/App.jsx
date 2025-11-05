@@ -3,20 +3,26 @@ import { BrowserRouter, Routes, Route, Navigate, Link } from "react-router-dom";
 import LoginPage from "./pages/LoginPage.jsx";
 import SearchPage from "./pages/SearchPage.jsx";
 import HistoryPage from "./pages/HistoryPage.jsx";
-import AuthSuccess from "./pages/AuthSuccess.jsx"; // new page to finalize OAuth
+import AuthSuccess from "./pages/AuthSuccess.jsx";
+import axios from "axios";
 
 function App() {
-  const user = JSON.parse(localStorage.getItem("user")); // stored after OAuth login
+  const user = JSON.parse(localStorage.getItem("user"));
 
-  // Logout handler
-  const handleLogout = () => {
+  // ✅ Logout handler
+  const handleLogout = async () => {
+    try {
+      await axios.get("http://localhost:5000/auth/logout", { withCredentials: true });
+    } catch (err) {
+      console.error("Logout error:", err);
+    }
     localStorage.removeItem("user");
     window.location.href = "/login";
   };
 
   return (
     <BrowserRouter>
-      {/*  Navbar */}
+      {/* 🧭 Navbar */}
       <nav className="bg-gray-800 text-white p-4 flex justify-center gap-8 shadow-md">
         {user ? (
           <>
@@ -24,19 +30,19 @@ function App() {
               to="/search"
               className="hover:text-blue-400 transition duration-200"
             >
-               Search
+              🔍 Search
             </Link>
             <Link
               to="/history"
               className="hover:text-blue-400 transition duration-200"
             >
-               History
+              🕒 History
             </Link>
             <button
               onClick={handleLogout}
               className="hover:text-red-400 transition duration-200"
             >
-               Logout
+              🚪 Logout
             </button>
           </>
         ) : (
@@ -49,28 +55,26 @@ function App() {
         )}
       </nav>
 
-      {/*  Routes */}
+      {/* 🛤️ Routes */}
       <Routes>
-        {/* Default route */}
-        <Route path="/" element={<LoginPage />} />
+  <Route
+    path="/"
+    element={user ? <Navigate to="/search" /> : <Navigate to="/login" />}
+  />
 
-        {/* Public route */}
-        <Route path="/login" element={<LoginPage />} />
+  {/* Public route */}
+  <Route path="/login" element={<LoginPage />} />
 
-        {/* OAuth finalization route */}
-       <Route path="/auth-success" element={<AuthSuccess />} />
-
-
-        {/* Protected routes */}
-        <Route
-          path="/search"
-          element={user ? <SearchPage /> : <Navigate to="/login" replace />}
-        />
-        <Route
-          path="/history"
-          element={user ? <HistoryPage /> : <Navigate to="/login" replace />}
-        />
-      </Routes>
+  {/* Protected routes */}
+  <Route
+    path="/search"
+    element={user ? <SearchPage /> : <Navigate to="/login" />}
+  />
+  <Route
+    path="/history"
+    element={user ? <HistoryPage /> : <Navigate to="/login" />}
+  />
+</Routes>
     </BrowserRouter>
   );
 }

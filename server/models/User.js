@@ -1,11 +1,11 @@
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
-  providerId: String,
-  provider: String,
-  name: String,
-  email: String,
-  profilePhoto: String,
+  providerId: { type: String, required: true },
+  provider: { type: String, required: true },
+  displayName: { type: String, required: true }, // ✅ renamed from "name"
+  email: { type: String },
+  profilePhoto: { type: String },
 });
 
 export default mongoose.model("User", userSchema);

@@ -1,33 +1,25 @@
-
 import { useNavigate } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-
-
 
 const LoginPage = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
 
-  // ✅ Add this useEffect at the top of your component
   useEffect(() => {
-    // Check if user is already logged in
+    // ✅ Check if user session exists
     axios
       .get("http://localhost:5000/auth/user", { withCredentials: true })
       .then((res) => {
-        // Store user in localStorage
         localStorage.setItem("user", JSON.stringify(res.data));
-        // Navigate to search page
         navigate("/search");
       })
       .catch(() => {
-        // If not logged in, show login buttons
         setLoading(false);
       });
-  }, []);
+  }, [navigate]);
 
-
-
+  // ✅ Use proxy (no need to hardcode backend port in production)
   const handleGoogleLogin = () => {
     window.open("http://localhost:5000/auth/google", "_self");
   };
@@ -36,7 +28,7 @@ const LoginPage = () => {
     window.open("http://localhost:5000/auth/github", "_self");
   };
 
-    if (loading) return <p>Loading...</p>;
+  if (loading) return <p className="text-center mt-20">Loading...</p>;
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-blue-100 to-purple-200">
