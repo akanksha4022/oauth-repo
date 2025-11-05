@@ -1,0 +1,11 @@
+# Ignore environment files
+server/.env
+client/.env
+
+# Ignore node_modules folders
+server/node_modules/
+client/node_modules/
+
+# Optional common Node.js ignores
+*.log
+.DS_Store
