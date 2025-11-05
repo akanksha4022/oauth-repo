@@ -9,3 +9,6 @@ client/node_modules/
 # Optional common Node.js ignores
 *.log
 .DS_Store
+
+*.env
+
